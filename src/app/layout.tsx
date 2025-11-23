@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { NextIntlClientProvider } from "next-intl";
+import LanguageSwitcher from "../../components/switchLanguage/LanguageSwitcher";
+import { ReduxProviders } from "../../components/providers/ReduxProviders";
+import { AntdRegistry } from "@ant-design/nextjs-registry";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -26,7 +30,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
+        <AntdRegistry>
+          <NextIntlClientProvider>
+            <ReduxProviders>
+              <LanguageSwitcher />
+              {children}
+            </ReduxProviders>
+          </NextIntlClientProvider>
+        </AntdRegistry>
       </body>
     </html>
   );
